@@ -3,12 +3,12 @@
 :root {
   --ink: #050910;
   --ink-soft: #08111b;
-  --panel: #0b1621;
-  --panel-raised: #0e1d29;
-  --line: #1d3543;
-  --line-bright: #285062;
-  --text: #d8e7e8;
-  --muted: #78919b;
+  --panel: #0c1823;
+  --panel-raised: #10212d;
+  --line: #2a4857;
+  --line-bright: #3b6575;
+  --text: #f0f8f8;
+  --muted: #a3bbc1;
   --cyan: #5de5e7;
   --cyan-dim: #2c8f97;
   --amber: #f1ae51;
@@ -32,6 +32,8 @@ body {
   background: var(--ink);
   color: var(--text);
   font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 button,
@@ -70,7 +72,7 @@ select:focus-visible {
   inset: 0;
   pointer-events: none;
   z-index: 20;
-  background: repeating-linear-gradient(180deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.08) 4px);
+  background: repeating-linear-gradient(180deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.035) 4px);
   mix-blend-mode: multiply;
 }
 
@@ -149,26 +151,26 @@ select:focus-visible {
 .accusation-label,
 .closed-code {
   font-family: var(--mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .eyebrow {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   margin: 0 0 3px;
 }
 
 .brand-block h1 {
   color: var(--text);
-  font: 500 22px/1 var(--serif);
-  letter-spacing: 0.15em;
+  font: 500 24px/1 var(--serif);
+  letter-spacing: 0.12em;
   margin: 0;
 }
 
 .case-meta {
   gap: 36px;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .case-meta > div {
@@ -182,7 +184,7 @@ select:focus-visible {
 
 .case-meta strong {
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -210,7 +212,7 @@ select:focus-visible {
   min-height: 690px;
   padding: 18px 20px 22px;
   display: grid;
-  grid-template-columns: minmax(245px, 0.72fr) minmax(520px, 2.35fr) minmax(275px, 0.88fr);
+  grid-template-columns: minmax(285px, 0.8fr) minmax(560px, 2.3fr) minmax(310px, 0.9fr);
   gap: 14px;
   position: relative;
   z-index: 1;
@@ -226,8 +228,8 @@ select:focus-visible {
 .case-panel,
 .evidence-panel {
   border: 1px solid var(--line);
-  background: rgba(8, 17, 27, 0.82);
-  padding: 22px;
+  background: rgba(9, 19, 29, 0.96);
+  padding: 24px;
   overflow: auto;
   scrollbar-color: var(--line-bright) transparent;
 }
@@ -237,7 +239,7 @@ select:focus-visible {
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .panel-kicker span:last-child {
@@ -250,20 +252,20 @@ select:focus-visible {
 
 .skill-tag {
   color: var(--amber);
-  font-size: 8px;
+  font-size: 10px;
   margin: 0 0 10px;
 }
 
 .objective-copy h2 {
-  font: 400 clamp(25px, 2.2vw, 36px)/1.02 var(--serif);
+  font: 400 clamp(29px, 2.2vw, 40px)/1.06 var(--serif);
   letter-spacing: -0.025em;
   margin: 0 0 16px;
 }
 
 .objective-copy > p:last-child {
-  color: #9bb0b6;
-  font-size: 13px;
-  line-height: 1.65;
+  color: #c0d1d4;
+  font-size: 15px;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -276,14 +278,14 @@ select:focus-visible {
 .incident-time {
   display: block;
   color: var(--amber);
-  font: 400 38px/1 var(--serif);
+  font: 400 42px/1 var(--serif);
   letter-spacing: -0.03em;
   margin-bottom: 7px;
 }
 
 .incident-card p {
   color: var(--muted);
-  font: italic 12px/1.5 var(--serif);
+  font: italic 14px/1.55 var(--serif);
   margin: 0;
 }
 
@@ -295,7 +297,7 @@ select:focus-visible {
 .section-heading {
   justify-content: space-between;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
   margin-bottom: 12px;
 }
 
@@ -309,13 +311,13 @@ select:focus-visible {
 
 .hint-note span {
   color: var(--amber);
-  font: 9px/1.5 var(--mono);
+  font: 11px/1.5 var(--mono);
 }
 
 .hint-note p {
-  color: #a4b8bd;
-  font-size: 11px;
-  line-height: 1.5;
+  color: #c1d2d5;
+  font-size: 13px;
+  line-height: 1.6;
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -326,9 +328,9 @@ select:focus-visible {
   background: transparent;
   color: var(--cyan);
   cursor: pointer;
-  font: 9px/1 var(--mono);
-  letter-spacing: 0.08em;
-  padding: 14px 0;
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  padding: 16px 0;
   text-transform: uppercase;
 }
 
@@ -365,7 +367,7 @@ select:focus-visible {
 .editor-panel,
 .results-panel {
   border: 1px solid var(--line);
-  background: rgba(8, 17, 27, 0.9);
+  background: rgba(9, 19, 29, 0.97);
   min-width: 0;
   min-height: 0;
 }
@@ -375,10 +377,10 @@ select:focus-visible {
   justify-content: space-between;
   border: 0;
   background: #0a151f;
-  padding: 11px 14px;
+  padding: 12px 14px;
   color: var(--muted);
   cursor: pointer;
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .schema-toggle:hover span:last-child {
@@ -404,19 +406,19 @@ select:focus-visible {
   border: 0;
   border-right: 1px solid var(--line);
   background: transparent;
-  color: #8199a1;
-  padding: 10px 12px;
+  color: #acc1c6;
+  padding: 12px 13px;
   display: flex;
   align-items: center;
   gap: 7px;
   justify-content: space-between;
   cursor: pointer;
-  font: 9px/1 var(--mono);
+  font: 11px/1 var(--mono);
 }
 
 .table-chip small {
-  color: #496470;
-  font-size: 8px;
+  color: #7f9aa3;
+  font-size: 10px;
 }
 
 .table-chip:hover,
@@ -428,12 +430,12 @@ select:focus-visible {
 .column-list {
   border-left: 1px solid var(--line);
   padding: 9px 12px;
-  color: #78919b;
+  color: #adc2c7;
   display: flex;
   flex-wrap: wrap;
   align-content: center;
   gap: 5px 10px;
-  font: 8px/1.4 var(--mono);
+  font: 10px/1.5 var(--mono);
   overflow: hidden;
 }
 
@@ -444,7 +446,7 @@ select:focus-visible {
 
 .editor-panel {
   display: grid;
-  grid-template-rows: 38px minmax(0, 1fr) 48px;
+  grid-template-rows: 42px minmax(0, 1fr) 52px;
 }
 
 .editor-toolbar {
@@ -452,7 +454,7 @@ select:focus-visible {
   padding: 0 14px;
   gap: 12px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .window-dots {
@@ -474,7 +476,7 @@ select:focus-visible {
 
 .shortcut {
   margin-left: auto;
-  color: #506b76;
+  color: #86a0a8;
 }
 
 .editor-body {
@@ -488,10 +490,10 @@ select:focus-visible {
 
 .line-numbers {
   border-right: 1px solid #142b37;
-  color: #35505b;
+  color: #698590;
   padding: 18px 13px;
   text-align: right;
-  font: 13px/1.65 var(--mono);
+  font: 15px/1.65 var(--mono);
   user-select: none;
 }
 
@@ -502,10 +504,10 @@ select:focus-visible {
   border: 0;
   outline: 0;
   background: transparent;
-  color: #c7e3e4;
+  color: #e9f7f7;
   caret-color: var(--cyan);
   padding: 18px 20px;
-  font: 14px/1.65 var(--mono);
+  font: 16px/1.65 var(--mono);
   tab-size: 2;
 }
 
@@ -520,8 +522,8 @@ select:focus-visible {
 }
 
 .read-only {
-  color: #4f6974;
-  font-size: 8px;
+  color: #89a3ab;
+  font-size: 10px;
 }
 
 .run-button {
@@ -536,8 +538,8 @@ select:focus-visible {
   justify-content: space-between;
   padding: 0 16px;
   cursor: pointer;
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.08em;
   transition: transform 160ms ease, filter 160ms ease;
 }
 
@@ -553,20 +555,20 @@ select:focus-visible {
 }
 
 .run-button b {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .results-panel {
   display: grid;
-  grid-template-rows: 37px minmax(0, 1fr);
+  grid-template-rows: 41px minmax(0, 1fr);
 }
 
 .results-toolbar {
   border-bottom: 1px solid var(--line);
   justify-content: space-between;
   padding: 0 14px;
-  color: #58717b;
-  font-size: 8px;
+  color: #96adb4;
+  font-size: 10px;
 }
 
 .results-toolbar > div {
@@ -589,7 +591,7 @@ select:focus-visible {
   width: 100%;
   border-collapse: collapse;
   white-space: nowrap;
-  font: 10px/1.4 var(--mono);
+  font: 12px/1.5 var(--mono);
 }
 
 .result-scroll th,
@@ -609,7 +611,7 @@ select:focus-visible {
 }
 
 .result-scroll td {
-  color: #96afb6;
+  color: #c2d4d7;
 }
 
 .result-scroll tr:hover td {
@@ -628,15 +630,15 @@ select:focus-visible {
 }
 
 .empty-state p {
-  color: #8ba5ac;
-  font: italic 15px/1.4 var(--serif);
+  color: #b4c8cd;
+  font: italic 18px/1.4 var(--serif);
   margin: 0 0 5px;
 }
 
 .empty-state span {
-  color: #435e69;
-  font: 8px/1 var(--mono);
-  letter-spacing: 0.1em;
+  color: #78949e;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -658,13 +660,13 @@ select:focus-visible {
 
 .error-state span {
   color: var(--danger);
-  font: 9px/1 var(--mono);
+  font: 11px/1 var(--mono);
   letter-spacing: 0.14em;
 }
 
 .error-state p {
   color: #c9a6a1;
-  font: 12px/1.5 var(--mono);
+  font: 14px/1.6 var(--mono);
   max-width: 580px;
 }
 
@@ -681,13 +683,13 @@ select:focus-visible {
 
 .evidence-unlocked span {
   color: var(--amber);
-  font: 8px/1 var(--mono);
-  letter-spacing: 0.14em;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.1em;
 }
 
 .evidence-unlocked p {
   color: #c7d8d9;
-  font: italic 12px/1.45 var(--serif);
+  font: italic 14px/1.5 var(--serif);
   margin: 5px 0 0;
 }
 
@@ -697,7 +699,7 @@ select:focus-visible {
   background: transparent;
   color: var(--amber);
   cursor: pointer;
-  font: 9px/1 var(--mono);
+  font: 11px/1 var(--mono);
   text-transform: uppercase;
 }
 
@@ -716,7 +718,7 @@ select:focus-visible {
   gap: 10px;
   padding: 13px 0;
   border-bottom: 1px solid rgba(29, 53, 67, 0.74);
-  opacity: 0.5;
+  opacity: 0.74;
 }
 
 .evidence-item.complete {
@@ -724,8 +726,8 @@ select:focus-visible {
 }
 
 .evidence-index {
-  color: #385663;
-  font: 9px/1.3 var(--mono);
+  color: #71909a;
+  font: 11px/1.4 var(--mono);
 }
 
 .evidence-item.complete .evidence-index {
@@ -733,9 +735,9 @@ select:focus-visible {
 }
 
 .evidence-item strong {
-  color: #78919b;
-  font: 9px/1.3 var(--mono);
-  letter-spacing: 0.08em;
+  color: #abc0c5;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
 }
 
 .evidence-item.complete strong {
@@ -743,14 +745,14 @@ select:focus-visible {
 }
 
 .evidence-item p {
-  color: #6e8790;
-  font-size: 10px;
-  line-height: 1.5;
+  color: #9fb5bb;
+  font-size: 12px;
+  line-height: 1.6;
   margin: 5px 0 0;
 }
 
 .evidence-item.complete p {
-  color: #9fb3b8;
+  color: #c0d1d4;
 }
 
 .accusation-card {
@@ -758,7 +760,7 @@ select:focus-visible {
   margin-top: auto;
   padding: 17px;
   background: #08131d;
-  opacity: 0.58;
+  opacity: 0.78;
 }
 
 .accusation-card.unlocked {
@@ -769,25 +771,25 @@ select:focus-visible {
 
 .accusation-label {
   color: var(--amber);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .accusation-card h3 {
-  font: 400 22px/1.1 var(--serif);
+  font: 400 26px/1.15 var(--serif);
   margin: 7px 0 10px;
 }
 
 .accusation-card p,
 .accusation-card label {
-  color: #8099a1;
-  font-size: 10px;
-  line-height: 1.5;
+  color: #adc2c7;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .accusation-card label {
   display: block;
-  font: 8px/1 var(--mono);
-  letter-spacing: 0.08em;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.06em;
   margin: 14px 0 7px;
   text-transform: uppercase;
 }
@@ -799,7 +801,7 @@ select:focus-visible {
   background: #07111a;
   color: var(--text);
   padding: 10px;
-  font: 10px/1 var(--mono);
+  font: 12px/1 var(--mono);
 }
 
 .accusation-card button {
@@ -810,8 +812,8 @@ select:focus-visible {
   cursor: pointer;
   margin-top: 9px;
   padding: 11px;
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.11em;
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -826,7 +828,7 @@ select:focus-visible {
 
 .reset-button {
   align-self: flex-start;
-  color: #4b6873;
+  color: #8da6ae;
   margin-top: 5px;
 }
 
@@ -854,7 +856,7 @@ select:focus-visible {
 
 .closed-code {
   color: var(--cyan);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .closed-card h2 {
@@ -865,7 +867,7 @@ select:focus-visible {
 
 .closed-card > p {
   color: #9eb4b9;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   max-width: 540px;
   margin: 0 auto 28px;
@@ -885,18 +887,18 @@ select:focus-visible {
 
 .closed-stats span {
   color: var(--muted);
-  font: 7px/1 var(--mono);
+  font: 9px/1 var(--mono);
   letter-spacing: 0.12em;
 }
 
 .closed-stats strong {
   color: var(--amber);
-  font: 12px/1 var(--mono);
+  font: 14px/1 var(--mono);
 }
 
 .closed-card blockquote {
   color: var(--amber);
-  font: italic 16px/1.5 var(--serif);
+  font: italic 18px/1.5 var(--serif);
   margin: 26px 0;
 }
 
@@ -906,12 +908,12 @@ select:focus-visible {
   color: var(--cyan);
   cursor: pointer;
   padding: 12px 22px;
-  font: 8px/1 var(--mono);
-  letter-spacing: 0.11em;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .investigation-grid {
     height: auto;
     min-height: calc(100vh - 82px);
