@@ -34,6 +34,7 @@ test("server-renders the finished game shell", async () => {
   assert.match(html, /Pin down the silent minute/);
   assert.match(html, /SQL query editor/);
   assert.match(html, /EVIDENCE LEDGER/);
+  assert.match(html, /How to play/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 
   await Promise.all([

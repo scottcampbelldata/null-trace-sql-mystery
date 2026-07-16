@@ -262,6 +262,8 @@ function displayCell(value: CellValue) {
 
 export default function Home() {
   const dbRef = useRef<Database | null>(null);
+  const guideButtonRef = useRef<HTMLButtonElement | null>(null);
+  const guideDialogRef = useRef<HTMLElement | null>(null);
   const [dbReady, setDbReady] = useState(false);
   const [activeTable, setActiveTable] = useState("system_events");
   const [objectiveIndex, setObjectiveIndex] = useState(0);
@@ -276,6 +278,7 @@ export default function Home() {
   const [suspect, setSuspect] = useState("");
   const [verdict, setVerdict] = useState<"" | "wrong" | "correct">("");
   const [schemaOpen, setSchemaOpen] = useState(true);
+  const [instructionsOpen, setInstructionsOpen] = useState(false);
 
   const objective = OBJECTIVES[Math.min(objectiveIndex, OBJECTIVES.length - 1)];
   const allLeadsSolved = completed.length === OBJECTIVES.length;
@@ -325,6 +328,45 @@ export default function Home() {
       JSON.stringify({ objectiveIndex, completed, hintCounts }),
     );
   }, [objectiveIndex, completed, hintCounts]);
+
+  useEffect(() => {
+    if (!instructionsOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setInstructionsOpen(false);
+        window.requestAnimationFrame(() => guideButtonRef.current?.focus());
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = guideDialogRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === guideDialogRef.current)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    guideDialogRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [instructionsOpen]);
 
   const runQuery = useCallback(() => {
     if (!dbRef.current || running || !query.trim()) return;
@@ -413,6 +455,11 @@ export default function Home() {
     window.localStorage.removeItem("null-trace-progress");
   };
 
+  const closeInstructions = () => {
+    setInstructionsOpen(false);
+    window.requestAnimationFrame(() => guideButtonRef.current?.focus());
+  };
+
   const progressPercent = useMemo(
     () => Math.round((completed.length / OBJECTIVES.length) * 100),
     [completed.length],
@@ -431,18 +478,30 @@ export default function Home() {
             <h1>NULL TRACE</h1>
           </div>
         </div>
-        <div className="case-meta">
-          <div>
-            <span>CASE</span>
-            <strong>NT-0217</strong>
-          </div>
-          <div>
-            <span>INCIDENT</span>
-            <strong>THE SILENT MINUTE</strong>
-          </div>
-          <div className="connection-state">
-            <span className={dbReady ? "status-dot ready" : "status-dot"} />
-            <strong>{dbReady ? "EVIDENCE ONLINE" : "CONNECTING"}</strong>
+        <div className="topbar-tools">
+          <button
+            className="how-to-button"
+            type="button"
+            ref={guideButtonRef}
+            onClick={() => setInstructionsOpen(true)}
+            aria-haspopup="dialog"
+          >
+            <span aria-hidden="true">?</span>
+            How to play
+          </button>
+          <div className="case-meta">
+            <div>
+              <span>CASE</span>
+              <strong>NT-0217</strong>
+            </div>
+            <div>
+              <span>INCIDENT</span>
+              <strong>THE SILENT MINUTE</strong>
+            </div>
+            <div className="connection-state">
+              <span className={dbReady ? "status-dot ready" : "status-dot"} />
+              <strong>{dbReady ? "EVIDENCE ONLINE" : "CONNECTING"}</strong>
+            </div>
           </div>
         </div>
       </header>
@@ -648,6 +707,75 @@ export default function Home() {
           <button className="reset-button" type="button" onClick={resetCase}>Reset case file</button>
         </aside>
       </section>
+
+      {instructionsOpen && (
+        <div
+          className="play-guide"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeInstructions();
+          }}
+        >
+          <section
+            className="guide-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guide-title"
+            aria-describedby="guide-summary"
+            tabIndex={-1}
+            ref={guideDialogRef}
+          >
+            <header className="guide-header">
+              <div>
+                <span className="guide-kicker">FIELD MANUAL / NT-0217</span>
+                <h2 id="guide-title">How to play NULL TRACE</h2>
+              </div>
+              <button className="guide-close" type="button" onClick={closeInstructions} aria-label="Close how to play">
+                ×
+              </button>
+            </header>
+
+            <p className="guide-summary" id="guide-summary">
+              You are a forensic query analyst. Solve each lead by writing SQL against the evidence database—there is no multiple choice and no single required query.
+            </p>
+
+            <ol className="guide-steps">
+              <li>
+                <span>01</span>
+                <div><strong>Read the active lead</strong><p>The left panel tells you what evidence to find and which SQL skill will help.</p></div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><strong>Inspect the database</strong><p>Use the schema bar to browse tables and columns. Selecting a table loads a safe preview query.</p></div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><strong>Write and run SQL</strong><p>Edit the query in the center terminal, then choose Run Query or press Ctrl/⌘ + Enter.</p></div>
+              </li>
+              <li>
+                <span>04</span>
+                <div><strong>Recover evidence</strong><p>When your result contains the right facts, the lead is logged automatically and the next one unlocks.</p></div>
+              </li>
+            </ol>
+
+            <div className="guide-reference">
+              <div className="guide-query">
+                <span>SAFE STARTER QUERY</span>
+                <code>SELECT *{"\n"}FROM system_events{"\n"}LIMIT 20;</code>
+              </div>
+              <div className="guide-notes">
+                <div><strong>Need help?</strong><p>Decrypt hints one at a time. The final hint provides a complete example query.</p></div>
+                <div><strong>Nothing can break.</strong><p>The case runs in read-only mode, and your progress is saved on this device.</p></div>
+                <div><strong>Close the case.</strong><p>Recover all five fragments, review the ledger, and submit your final accusation.</p></div>
+              </div>
+            </div>
+
+            <footer className="guide-footer">
+              <span>Press Esc at any time to close this window.</span>
+              <button type="button" onClick={closeInstructions}>Begin investigation →</button>
+            </footer>
+          </section>
+        </div>
+      )}
 
       {verdict === "correct" && (
         <div className="case-closed" role="dialog" aria-modal="true" aria-labelledby="case-closed-title">
